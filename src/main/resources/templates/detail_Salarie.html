@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
-<head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    
+<head th:replace="~{common :: head(${salarie.id == null} ? 'Création d\'un salarié' : 'Gestion des salariés')}">
     <title>Gestion des salariés</title>
     <link rel="stylesheet" href="/static/bootstrap.min.css">
     <link rel="stylesheet" href="/static/font-awesome.css">
@@ -33,9 +32,13 @@
 <div class="container">
     <div th:text="#{msg.salarie}"></div>
 
-    <h2>Détail du salarié</h2>
+    <h2 th:text="${salarie.id == null} ? 'Création d\'un salarié' : 'Détail du salarié'">Détail du salarié</h2>
 
-    <form id="saveForm" th:action="@{/salaries/{id}(id=${salarie.id})}" method="post" class="row">
+    <form id="saveForm"
+          th:action="${salarie.id == null} ? @{/salaries/save} : @{/salaries/{id}(id=${salarie.id})}"
+          action="http://localhost:8080/salaries/aide/10"
+          method="post"
+          class="row">
 
         <div class="col-lg-6">
             <div class="form-group">
@@ -116,7 +119,10 @@
     <div class="row mt-2">
         <div class="col-lg-6">
             <input form="saveForm" class="btn btn-primary" type="submit" value="Enregistrer">
-            <a th:href="@{/salaries/{id}/delete(id=${salarie.id})}" href="/salaries/10/delete" class="btn btn-danger">Supprimer</a>
+            <a th:if="${salarie.id != null}"
+               th:href="@{/salaries/{id}/delete(id=${salarie.id})}"
+               href="/salaries/10/delete"
+               class="btn btn-danger">Supprimer</a>
         </div>
     </div>
 </div>
