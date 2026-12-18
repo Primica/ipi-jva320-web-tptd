@@ -72,12 +72,15 @@ stop: check-tools
 		fi; \
 		rm -f $(APP_PID); \
 	else \
-		echo "Pas de PID file — nettoyage des process jva320 restants"; \
+		echo "Pas de PID file"; \
 	fi
-	@pkill -f 'com.ipi.jva320.Jva320Application' 2>/dev/null || true
-	@pkill -f 'spring-boot:run' 2>/dev/null || true
-	@echo "==> Arrêt des containers"
-	@$(COMPOSE) -f compose.yml down
+	@# Motifs avec [x] pour ne pas matcher la propre ligne de commande make/pkill
+	@-pkill -f 'com\.ipi\.jva320\.J[v]a320Application' >/dev/null 2>&1 || true
+	@-pkill -f '[s]pring-boot:run' >/dev/null 2>&1 || true
+	@echo "==> Arrêt des containers Podman"
+	@$(COMPOSE) -f compose.yml down --remove-orphans
+	@-podman stop jva320-postgres >/dev/null 2>&1 || true
+	@-podman rm -f jva320-postgres >/dev/null 2>&1 || true
 	@echo "Stop terminé."
 
 test: check-tools setup-db
