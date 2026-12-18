@@ -1,0 +1,22 @@
+services:
+  db:
+    # image pleinement qualifiée → pas besoin de registries système
+    image: docker.io/library/postgres:16-alpine
+    container_name: jva320-postgres
+    environment:
+      POSTGRES_USER: ipi
+      POSTGRES_PASSWORD: ipi
+      POSTGRES_DB: ipi_jva320_web
+    ports:
+      - "5432:5432"
+    volumes:
+      - jva320_pgdata:/var/lib/postgresql/data
+      - ./compose/init-databases.sql:/docker-entrypoint-initdb.d/01-init-databases.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ipi -d ipi_jva320_web"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+volumes:
+  jva320_pgdata:
