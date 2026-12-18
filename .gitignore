@@ -1,5 +1,14 @@
 HELP.md
 target/
+
+### Nix / direnv ###
+.direnv/
+.result
+result
+result-*
+
+### Podman (local au projet) ###
+.podman/
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
